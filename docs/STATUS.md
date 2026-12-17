@@ -21,6 +21,12 @@
 - Do not run a script intended for an existing LineageOS installation as a first-install procedure.
 - Do not reboot into Android after a partial or failed write.
 
+## New stock-layout research (17 December 2026)
+
+Lenovo's official PSREF identifies the TB350FU storage as UFS 2.2. A community MTK scatter for the same `tulip_row_wifi` project contains a UFS LU2 `super` partition of 9 GiB and a following `userdata` partition. However, that scatter is tagged for an Android 13-era build, not the tablet's recorded Android 14 / S231044 firmware. It is supporting evidence only and must not be used as a flash map. See [RESEARCH-STOCK-LAYOUT](RESEARCH-STOCK-LAYOUT.md).
+
+This means the next investigation should focus on the current stock `super` metadata and logical partition groups, not assume that the physical `super` partition is absent.
+
 ## Evidence reviewed
 
 The SourceForge Tv18 release page describes the Tv18 fastboot package as an explicit both-slots update for an already working, prepared LineageOS A/B installation. It says the installer checks that the required logical partitions already exist and does not automatically prepare an unconfigured stock layout.
